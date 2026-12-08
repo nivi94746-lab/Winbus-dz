@@ -5,14 +5,17 @@
 
 ## 🎯 Le projet
 
-À Tizi Ouzou, les voyageurs attendent à l'arrêt sans savoir si le bus est déjà passé, s'il est en retard ou en panne, ni quelle ligne prendre.
-**WinBus DZ** est une plateforme web gratuite et non commerciale qui permet à chaque citoyen de :
+🌐 **Démo en ligne : https://bus-ashy-six.vercel.app**
 
-- **voir les bus en temps réel** sur une carte et les prochains passages à chaque arrêt ;
-- **trouver le trajet le plus rapide** (algorithme de Dijkstra : bus, correspondances, marche, retards) ;
-- **signaler** un retard, un bus bondé, une panne, un changement d'itinéraire ou un arrêt inaccessible, **à l'écrit ou à la voix** ;
-- **être prévenu** (cloche + son, notification sur le téléphone, e-mail) dès qu'un problème touche ses lignes ;
-- **demander à l'assistant IA**, même en darija, comment aller quelque part.
+À Tizi Ouzou, voyager en car ou en bus, c'est souvent attendre sans information : départ complet, retard, panne, billet papier, objet oublié sans suivi. **WinBus DZ** permet à chaque voyageur de :
+
+- **réserver sa place** sur les trajets locaux (21 daïras de Tizi Ouzou) et interwilayas (58 wilayas), sans choisir de ligne ;
+- **embarquer avec un billet QR dynamique**, qui change toutes les 30 s : impossible à copier ou à utiliser deux fois ;
+- **suivre son car en direct** et être prévenu à chaque arrêt (heure, retard, prochain arrêt, arrivée prévue) ;
+- **être alerté** en cas de panne, de place libérée, de car supplémentaire ou d'objet retrouvé (application, push, e-mail) ;
+- voir les **bus urbains en temps réel**, trouver son **itinéraire** et demander à l'**assistant IA**, à l'écrit ou à la voix.
+
+L'application est gratuite et sans publicité : le voyageur paie seulement le prix du trajet.
 
 ## ⭐ Ce qui le rend unique
 
@@ -69,8 +72,8 @@
 Prérequis : Node.js 20 ou plus.
 
 ```bash
-git clone https://github.com/<votre-compte>/winbus-dz.git
-cd winbus-dz
+git clone https://github.com/nivi94746-lab/Winbus-dz.git
+cd Winbus-dz
 npm install
 npm run dev
 ```
@@ -92,8 +95,8 @@ Mots de passe chiffrés (bcrypt) · sessions JWT en cookie httpOnly · codes à 
 
 ## 🌱 Modèle B2G et impact
 
-**Gratuit pour les citoyens**, sans publicité ni revente de données. **Licence annuelle B2G** pour la wilaya, la direction des transports et les opérateurs : tableau de bord temps réel, rapports intelligents, capteurs en gare, annonces et données.
-Feuille de route : pilote à Tizi Ouzou (chauffeurs volontaires, capteur à la gare de Bouhinoun, ligne universitaire) → convention B2G, hébergement en Algérie, déclaration à l'ANPDP → fourgons privés, autres wilayas, données ouvertes.
+**Gratuit pour les citoyens**, sans publicité ni revente de données. **Licence annuelle B2G** pour la wilaya, la direction des transports et les opérateurs : tableau de bord temps réel, réservations et billetterie, rapports intelligents, annonces et données.
+Feuille de route : pilote à Tizi Ouzou (chauffeurs volontaires avec GPS sur téléphone, lignes Tizi Ouzou ↔ Alger, ligne universitaire) → convention B2G, hébergement en Algérie, déclaration à l'ANPDP → fourgons privés, autres wilayas, données ouvertes.
 
 ## 🗄️ Base de données
 
@@ -108,12 +111,14 @@ Contraintes garanties côté serveur :
 
 ## ✅ Tests
 
-`python3 tests/e2e_session.py` (4 vérifications) : réservation impossible sans compte, et un ancien cookie de connexion est refusé si la base est recréée (session liée à l'empreinte du compte).
+**110 vérifications automatiques**, toutes au vert. Lancer le serveur (`npm run build && npm start`, port 3200), puis :
 
-`python3 tests/e2e_mail_scan.py` (18 vérifications, serveur lancé avec `SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_USER=test SMTP_PASS=test DEMO_SHOW_CODE=false`) : e-mails réellement reçus (code d'inscription, code admin, panne, place libérée) et scan dans un vrai navigateur du QR dynamique affiché sur le billet.
-
-
-Serveur lancé (`npm run build && npm start`), puis `python3 tests/e2e_api.py` (48 vérifications) et `python3 tests/e2e_ops.py` (40 vérifications : liste d'attente, car supplémentaire, place libérée, objets perdus, arrivée aux arrêts, favoris). Les 44 premières couvrent : (inscription voyageur sans validation, chauffeur en attente puis accepté, affectation unique, recherche locale et interwilaya, réservation, QR, scan valide, billet déjà utilisé, QR falsifié, mauvaise ligne, billet annulé, 5 scans simultanés → 1 seul validé, restrictions de rôles, administration).
+| Fichier | Vérifications | Ce qui est testé |
+|---|---|---|
+| `tests/e2e_api.py` | 48 | inscription sans validation admin, chauffeur en attente puis accepté, affectation unique, recherche locale et interwilaya, réservation, QR dynamique, capture d'écran refusée, scan valide, billet déjà utilisé, QR falsifié, mauvaise ligne, billet annulé, 5 scans simultanés → 1 seul validé, restrictions de rôles, administration |
+| `tests/e2e_ops.py` | 40 | liste d'attente, car supplémentaire, place libérée, objets perdus, « votre car est en route », arrivée à chaque arrêt, chauffeur prévenu des réservations, arrêts et horaires avant réservation, favoris, assistant (prix, réservations) |
+| `tests/e2e_mail_scan.py` | 18 | e-mails réellement reçus (code d'inscription, code admin, panne, place libérée) et scan, dans un vrai navigateur, du QR affiché sur le billet (serveur lancé avec `SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_USER=test SMTP_PASS=test DEMO_SHOW_CODE=false`) |
+| `tests/e2e_session.py` | 4 | réservation impossible sans compte, ancien cookie refusé si la base est recréée |
 
 ## 🔑 Comptes de démonstration
 
